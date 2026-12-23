@@ -362,7 +362,8 @@
     currentRows = rows;
     const cols = Math.ceil(n / rows);
     let h = Math.floor((H - (rows - 1) * G) / rows), w = Math.floor(h * ar);
-    if (cols * w + (cols - 1) * G > W && rows === 1) { w = Math.floor((W - (cols - 1) * G) / cols); h = Math.floor(w / ar); }
+    // a chosen row count always uses the full height and scrolls sideways; only Auto shrinks a single row to fit
+    if (!state.rows && rows === 1 && cols * w + (cols - 1) * G > W) { w = Math.floor((W - (cols - 1) * G) / cols); h = Math.floor(w / ar); }
     if (!ratio()) w = Math.max(w, Math.floor((W - (cols - 1) * G) / cols));
     grid.style.gridTemplateRows = `repeat(${rows}, ${h}px)`;
     grid.style.gridAutoColumns = `${w}px`;
